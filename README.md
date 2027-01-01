@@ -222,11 +222,14 @@ Run the verification checklist below for regression checks, and follow `AGENTS.m
 
 ```bash
 python3 fleet_sim.py --dry-run
+python3 shadow_replay.py --dry-run
 python3 shadow_benchmark.py
 python3 saboteur_gate_sim.py
 ```
 
 `fleet_sim.py` uses a deterministic local HTTP mock by default. To test a compatible engine, pass `--proxy-url https://your-engine.example`; the proxy must provide `POST /v1/locks/claim`, `POST /v1/spend/step`, and `GET /health`. Lock claims send `path` and `agent_id`; spend requests send `run_id`, `step`, `cost_usd`, and `cap_usd`. The engine should return HTTP 200 for a grant/accepted spend, HTTP 409 for lock contention, and HTTP 402 or 429 when the spend cap blocks a step.
+
+`shadow_replay.py` replays recent commits against `zurc.yaml` mutex and protected-path rules, checks different-author edits to the same mutex path within a 10-minute window, estimates prevented rework/token waste, and can write a verifiable SHA-256 chained JSON ledger with `--receipt-out PATH`. Verify a ledger with `python3 shadow_replay.py --verify-receipt PATH`. When `zurc.yaml` is absent, it uses the built-in `auth/**`, `.github/**`, and `terraform/**` sensitive-path defaults. Its dry run creates and removes a deterministic temporary Git repository while checking both valid and tampered receipts.
 
 ## Next Steps
 
