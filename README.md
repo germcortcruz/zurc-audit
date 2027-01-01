@@ -218,7 +218,15 @@ pilot:
 
 ## Development
 
-Run `shadow_benchmark.py` and `saboteur_gate_sim.py` for regression checks, and follow `AGENTS.md` for engineering guardrails.
+Run the verification checklist below for regression checks, and follow `AGENTS.md` for engineering guardrails:
+
+```bash
+python3 fleet_sim.py --dry-run
+python3 shadow_benchmark.py
+python3 saboteur_gate_sim.py
+```
+
+`fleet_sim.py` uses a deterministic local HTTP mock by default. To test a compatible engine, pass `--proxy-url https://your-engine.example`; the proxy must provide `POST /v1/locks/claim`, `POST /v1/spend/step`, and `GET /health`. Lock claims send `path` and `agent_id`; spend requests send `run_id`, `step`, `cost_usd`, and `cap_usd`. The engine should return HTTP 200 for a grant/accepted spend, HTTP 409 for lock contention, and HTTP 402 or 429 when the spend cap blocks a step.
 
 ## Next Steps
 
