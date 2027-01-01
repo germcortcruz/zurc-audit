@@ -216,6 +216,10 @@ pilot:
   dashboard_url: "https://zurc.lovable.app"
 ```
 
+## Development
+
+Run `shadow_benchmark.py` and `saboteur_gate_sim.py` for regression checks, and follow `AGENTS.md` for engineering guardrails.
+
 ## Next Steps
 
 Ready to enforce A2A mutex locks, blast-radius PR gates, and spend circuit breakers in **Shadow Mode** before switching to enforcement? Visit **[https://zurc.lovable.app](https://zurc.lovable.app)** to start the 14-day pilot.
